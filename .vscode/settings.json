@@ -1,0 +1,17 @@
+{
+    "idf.currentSetup": "D:\\SoftwareInstallation\\esp-idf-tools\\.espressif\\v5.5.6\\esp-idf",
+    "idf.openOcdConfigs": [
+        "board/esp32s3-builtin.cfg"
+    ],
+    "idf.customExtraVars": {
+        "IDF_TARGET": "esp32s3"
+    },
+    "clangd.path": "C:\\Espressif\\tools\\esp-clang\\esp-19.1.2_20250312\\esp-clang\\bin\\clangd.exe",
+    "clangd.arguments": [
+      "--background-index",
+      "--query-driver=**",
+      "--compile-commands-dir=c:\\Users\\zhaox\\Desktop\\LCD349_V2_LVGL_Test\\build"
+    ],
+    "idf.port": "COM18",
+    "idf.flashType": "UART"
+}

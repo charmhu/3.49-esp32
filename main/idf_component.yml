@@ -1,0 +1,16 @@
+version: 1.0.0
+
+# 相对微雪 10_LVGL_V9_Test 的依赖差异：
+#   1) 去掉 espressif/esp_io_expander_tca9554
+#      —— 本板没有 TCA9554：LCD_RST 直接接 IO15、背光直接接 IO8、
+#         触摸中断直接接 IO16，全部用 GPIO 就行，不需要扩展器那一层。
+#   2) 保留 espressif/esp_lcd_axs15231b —— QSPI 命令帧（0x02<<24 | cmd<<8）
+#      由它封装，自己写容易漏掉这一层导致"命令全丢、亮度调不动"。
+dependencies:
+  idf: '>=5.3'
+
+  lvgl/lvgl:
+    version: '^9'
+    public: true
+
+  espressif/esp_lcd_axs15231b: '^1.0.1'

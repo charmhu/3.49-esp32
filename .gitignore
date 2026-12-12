@@ -1,0 +1,8 @@
+# ESP-IDF 构建产物与组件依赖，不纳入版本管理
+build/
+managed_components/
+
+# 编译中间文件
+*.o
+*.obj
+*.bin.__tmp

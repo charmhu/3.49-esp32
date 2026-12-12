@@ -1,0 +1,54 @@
+# ESP32-S3-LCD-3.49 V2.0 整板验证工程 —— 默认配置
+#
+# 用法：
+#   idf.py set-target esp32s3      # 会用本文件生成 sdkconfig
+#   idf.py build
+#   idf.py -p COMx flash monitor
+#
+# 之后要改配置请用 idf.py menuconfig（不要再手改 sdkconfig）
+
+CONFIG_IDF_TARGET="esp32s3"
+
+# ---------- Flash / 分区：模组 N16R8（16MB Flash + 8MB Octal PSRAM） ----------
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# ---------- PSRAM：8MB Octal 80MHz ----------
+# 本工程整帧缓冲（172x640x2 = 220 KB）放 PSRAM，PSRAM 起不来会直接 assert。
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_OCT=y
+CONFIG_SPIRAM_SPEED_80M=y
+
+# ---------- 性能 ----------
+CONFIG_COMPILER_OPTIMIZATION_PERF=y
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+CONFIG_FREERTOS_HZ=1000
+
+# app_main 里要跑 lv_demo_widgets()，默认 3584 的栈偏紧。
+# 栈不够的表现是"跑两三秒 → Guru Meditation → 重启 → 背光灭"，与硬件故障极难区分。
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=16384
+
+# ---------- 崩溃诊断 ----------
+CONFIG_ESP_SYSTEM_PANIC_PRINT_REBOOT=y
+CONFIG_ESP_TASK_WDT_PANIC=y
+CONFIG_ESP_TASK_WDT_TIMEOUT_S=10
+CONFIG_ESP_INT_WDT=y
+CONFIG_FREERTOS_CHECK_STACKOVERFLOW_CANARY=y
+
+# ---------- LVGL v9 ----------
+CONFIG_LV_COLOR_DEPTH_16=y
+CONFIG_LV_MEM_SIZE_KILOBYTES=64
+CONFIG_LV_DEF_REFR_PERIOD=33
+# 关掉 LVGL 自带的 OS 抽象：线程安全由本工程 mutex 负责。
+# 这样 lv_display_flush_ready() 内部不会去取互斥量，在 flush 回调里调用最安全。
+CONFIG_LV_OS_NONE=y
+CONFIG_LV_ATTRIBUTE_FAST_MEM_USE_IRAM=y
+CONFIG_LV_FONT_MONTSERRAT_12=y
+CONFIG_LV_FONT_MONTSERRAT_14=y
+CONFIG_LV_FONT_MONTSERRAT_16=y
+CONFIG_LV_FONT_MONTSERRAT_20=y
+CONFIG_LV_USE_SNAPSHOT=y
+CONFIG_LV_USE_SYSMON=y
+CONFIG_LV_USE_PERF_MONITOR=y
+CONFIG_LV_USE_DEMO_WIDGETS=y
